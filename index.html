@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eldorbek Usarov | Targetolog — Meta Ads mutaxassisi</title>
+<meta name="description" content="Meta Ads (Instagram/Facebook) bo'yicha performance marketing: 7 kun ichida sifatli leadlar oqimi, kreativ suratga olish, dizayn, analitika va 100% pul qaytarish kafolati.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+/* ============ RESET & BASE ============ */
+:root{
+  --bg: #0b1020;
+  --bg-2: #0f1530;
+  --bg-3: #141b3d;
+  --card: #151d3d;
+  --card-2: #1a2350;
+  --border: rgba(139,132,255,.16);
+  --text: #eef0ff;
+  --muted: #a7aecb;
+  --primary: #6d5dfc;
+  --primary-2: #8b5cf6;
+  --accent: #22d3ee;
+  --grad: linear-gradient(135deg,#6d5dfc 0%,#8b5cf6 55%,#a855f7 100%);
+  --grad-soft: linear-gradient(135deg,rgba(109,93,252,.16),rgba(139,92,246,.10));
+  --radius: 18px;
+  --shadow: 0 20px 50px -20px rgba(0,0,0,.55);
+  --nav-h: 74px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 14px);overflow-x:hidden}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Poppins',sans-serif;line-height:1.2}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{max-width:100%;display:block}
+.container{width:min(1180px,92%);margin:0 auto}
+section{position:relative;padding:96px 0}
+.bg-glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;z-index:0}
+.bg-glow.g1{width:420px;height:420px;background:#6d5dfc;top:-120px;right:-80px}
+.bg-glow.g2{width:380px;height:380px;background:#a855f7;bottom:-140px;left:-100px}
+
+/* ============ REVEAL ANIMATION ============ */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}
+.reveal.d2{transition-delay:.16s}
+.reveal.d3{transition-delay:.24s}
+.reveal.d4{transition-delay:.32s}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 30px;border-radius:14px;font-weight:600;font-size:16px;
+  cursor:pointer;border:none;font-family:'Inter',sans-serif;
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+}
+.btn i{font-size:15px}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 14px 30px -12px rgba(139,92,246,.65)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 22px 40px -12px rgba(139,92,246,.8)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{background:var(--card-2);transform:translateY(-3px)}
+.btn-block{width:100%;justify-content:center}
+
+/* ============ NAVBAR ============ */
+.nav{
+  position:fixed;top:0;left:0;width:100%;z-index:100;
+  height:var(--nav-h);transition:background .35s ease,box-shadow .35s ease,backdrop-filter .35s ease;
+  display:flex;align-items:center;
+}
+.nav.scrolled{
+  background:rgba(11,16,32,.82);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 10px 30px -18px rgba(0,0,0,.6);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:11px;font-family:'Poppins';font-weight:700;font-size:19px}
+.logo-badge{
+  width:40px;height:40px;border-radius:12px;background:var(--grad);
+  display:grid;place-items:center;font-size:18px;color:#fff;box-shadow:0 8px 20px -8px rgba(139,92,246,.8);
+}
+.logo span b{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:15px;font-weight:500;color:var(--muted);transition:color .25s ease;position:relative}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;border-radius:2px;
+  background:var(--grad);transition:width .3s ease;
+}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-cta{background:var(--grad);color:#fff;padding:11px 22px;border-radius:12px;font-size:14px;font-weight:600;transition:transform .25s ease,box-shadow .25s ease}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(139,92,246,.8)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:8px}
+.burger span{width:24px;height:2.5px;background:#fff;border-radius:3px;transition:.3s}
+.burger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+/* ============ HERO ============ */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:calc(var(--nav-h) + 40px);overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(700px 420px at 85% -10%,rgba(109,93,252,.25),transparent 60%),
+    radial-gradient(600px 400px at -10% 85%,rgba(168,85,247,.18),transparent 60%);
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:9px;padding:8px 18px;border-radius:999px;
+  background:var(--grad-soft);border:1px solid var(--border);font-size:13.5px;font-weight:500;color:#c7c8ff;
+  margin-bottom:22px;
+}
+.hero-tag .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+.hero h1{font-size:clamp(36px,5.2vw,62px);font-weight:800;margin-bottom:20px;letter-spacing:-1px}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-inner{text-align:left;max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero p.lead{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:660px;margin:0 0 34px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:38px;justify-content:flex-start}
+.hero-socials{display:flex;gap:14px}
+.hero-socials a{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--card);border:1px solid var(--border);color:var(--muted);font-size:17px;
+  transition:all .3s ease;
+}
+.hero-socials a:hover{color:#fff;background:var(--grad);border-color:transparent;transform:translateY(-3px)}
+
+/* ============ HERO PHOTO ============ */
+.hero-content{min-width:0}
+.hero-visual{display:flex;justify-content:center;align-items:center;position:relative}
+.hero-photo-wrap{position:relative;display:inline-flex}
+.hero-glow{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:420px;height:420px;border-radius:50%;z-index:1;
+  background:radial-gradient(circle,rgba(109,93,252,.5),rgba(139,92,246,.22) 55%,transparent 72%);
+  filter:blur(36px);
+  animation:pulseGlow 5s ease-in-out infinite;
+}
+.hero-photo{
+  position:relative;z-index:2;
+  max-width:340px;width:auto;max-height:540px;height:auto;
+  filter:drop-shadow(0 18px 44px rgba(0,0,0,.55)) drop-shadow(0 0 36px rgba(139,92,246,.4));
+  animation:floaty 6s ease-in-out infinite;
+}
+.hero-photo-badge{
+  position:absolute;z-index:3;left:-14px;bottom:26px;
+  display:flex;align-items:center;gap:9px;
+  padding:11px 16px;border-radius:14px;
+  background:var(--card);border:1px solid rgba(139,92,246,.5);
+  box-shadow:0 16px 36px -14px rgba(0,0,0,.6);
+  font-size:13px;color:var(--muted);white-space:nowrap;
+  animation:floaty 7s ease-in-out .8s infinite;
+}
+.hero-photo-badge i{color:#34d399;font-size:16px}
+.hero-photo-badge b{color:#fff;font-size:16px}
+@keyframes pulseGlow{
+  0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(1)}
+  50%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}
+}
+
+/* scroll indicator */
+.scroll-hint{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:12px;letter-spacing:1px;
+}
+.mouse{width:24px;height:38px;border:2px solid var(--border);border-radius:14px;position:relative}
+.mouse::after{
+  content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);
+  width:4px;height:8px;border-radius:4px;background:var(--primary-2);animation:wheel 1.6s infinite;
+}
+@keyframes wheel{0%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,12px)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+/* ============ SECTION HEAD ============ */
+.section-head{text-align:center;max-width:680px;margin:0 auto 60px}
+.section-eyebrow{
+  display:inline-block;padding:7px 16px;border-radius:999px;margin-bottom:16px;
+  background:var(--grad-soft);border:1px solid var(--border);
+  font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#c7c8ff;
+}
+.section-head h2{font-size:clamp(28px,3.8vw,42px);font-weight:700;margin-bottom:14px}
+.section-head p{color:var(--muted);font-size:16.5px}
+
+/* ============ STATS ============ */
+.stats-strip{padding:76px 0;background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.stat-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:26px 22px;text-align:center;transition:transform .3s ease,border-color .3s ease;
+}
+.stat-card:hover{transform:translateY(-6px);border-color:rgba(139,92,246,.5)}
+.stat-card .num{
+  font-family:'Poppins';font-size:40px;font-weight:800;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.stat-card .num sup{font-size:22px}
+.stat-card .label{color:var(--muted);font-size:14px;margin-top:6px}
+
+/* ============ SERVICES ============ */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:28px 24px;transition:transform .3s ease,border-color .3s ease,background .3s ease;
+  position:relative;overflow:hidden;
+}
+.service-card::before{
+  content:"";position:absolute;top:0;left:0;width:100%;height:3px;
+  background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .4s ease;
+}
+.service-card:hover{transform:translateY(-8px);border-color:rgba(139,92,246,.5);background:var(--card-2)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-icon{
+  width:54px;height:54px;border-radius:14px;background:var(--grad-soft);border:1px solid var(--border);
+  display:grid;place-items:center;font-size:22px;color:#a78bfa;margin-bottom:18px;transition:all .3s ease;
+}
+.service-card:hover .service-icon{background:var(--grad);color:#fff;border-color:transparent;transform:scale(1.08)}
+.service-card h3{font-size:18.5px;margin-bottom:10px}
+.service-card p{color:var(--muted);font-size:14.5px}
+
+/* ============ PRICING ============ */
+.pricing{background:var(--bg-2)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.price-card{
+  background:var(--card);border:1px solid var(--border);border-radius:22px;padding:34px 28px;
+  display:flex;flex-direction:column;position:relative;transition:transform .3s ease,border-color .3s ease;
+}
+.price-card:hover{transform:translateY(-8px)}
+.price-card.featured{
+  background:linear-gradient(180deg,rgba(109,93,252,.14),var(--card));
+  border-color:rgba(139,92,246,.65);box-shadow:0 30px 60px -25px rgba(109,93,252,.55);
+  transform:scale(1.03);
+}
+.price-card.featured:hover{transform:scale(1.03) translateY(-8px)}
+.price-badge{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:var(--grad);color:#fff;font-size:12.5px;font-weight:600;letter-spacing:1px;
+  padding:7px 18px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 20px -6px rgba(139,92,246,.7);
+}
+.price-name{font-size:19px;font-weight:600;margin-bottom:6px}
+.price-desc{color:var(--muted);font-size:14px;margin-bottom:22px}
+.price-amount{display:flex;align-items:baseline;gap:6px;margin-bottom:24px}
+.price-amount .val{font-family:'Poppins';font-size:40px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.price-amount .per{color:var(--muted);font-size:14px}
+.price-features{flex:1;margin-bottom:28px;display:flex;flex-direction:column;gap:13px}
+.price-features li{display:flex;gap:11px;font-size:14.5px;color:#d6d9f0;align-items:flex-start}
+.price-features li i{color:#34d399;font-size:15px;margin-top:3px;flex-shrink:0}
+.price-features li.disabled{color:#6d7290;text-decoration:line-through}
+.price-features li.disabled i{color:#6d7290}
+
+/* ============ GUARANTEE ============ */
+.guarantee-card{
+  background:linear-gradient(135deg,rgba(109,93,252,.18),rgba(34,211,238,.06));
+  border:1px solid rgba(139,92,246,.5);
+  border-radius:26px;padding:60px 40px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.guarantee-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(500px 300px at 50% -20%,rgba(139,92,246,.25),transparent 65%);
+}
+.guarantee-badge{
+  width:88px;height:88px;margin:0 auto 26px;border-radius:50%;
+  background:var(--grad);display:grid;place-items:center;font-size:38px;color:#fff;
+  box-shadow:0 18px 44px -12px rgba(139,92,246,.8);
+  animation:floaty 5s ease-in-out infinite;position:relative;z-index:1;
+}
+.guarantee-card h2{font-size:clamp(26px,3.4vw,38px);font-weight:700;margin-bottom:18px;position:relative;z-index:1}
+.guarantee-card h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.guarantee-card > p{color:var(--muted);max-width:660px;margin:0 auto 32px;font-size:16px;position:relative;z-index:1}
+.guarantee-points{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:34px;position:relative;z-index:1}
+.guarantee-point{
+  display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:12px;
+  background:rgba(21,29,61,.75);border:1px solid var(--border);font-size:14px;font-weight:500;
+}
+.guarantee-point i{color:#34d399;font-size:15px}
+.guarantee-note{font-size:13px;color:#6d7290;margin-top:16px;position:relative;z-index:1}
+
+/* ============ PROCESS ============ */
+.process{background:var(--bg)}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:28px 24px;position:relative;overflow:hidden;
+  transition:transform .3s ease,border-color .3s ease,background .3s ease;
+}
+.step-card:hover{transform:translateY(-8px);border-color:rgba(139,92,246,.5);background:var(--card-2)}
+.step-num{
+  position:absolute;top:18px;right:20px;font-family:'Poppins';font-weight:800;font-size:44px;
+  color:rgba(139,132,255,.14);line-height:1;
+}
+.step-icon{
+  width:52px;height:52px;border-radius:14px;background:var(--grad-soft);border:1px solid var(--border);
+  display:grid;place-items:center;font-size:20px;color:#a78bfa;margin-bottom:18px;transition:all .3s ease;
+}
+.step-card:hover .step-icon{background:var(--grad);color:#fff;border-color:transparent;transform:scale(1.08)}
+.step-card h3{font-size:18px;margin-bottom:10px}
+.step-card p{color:var(--muted);font-size:14.5px}
+.process-banner{
+  margin-top:34px;display:flex;align-items:center;justify-content:center;gap:14px;
+  padding:20px 28px;border-radius:16px;text-align:center;
+  background:linear-gradient(135deg,rgba(109,93,252,.16),rgba(34,211,238,.08));
+  border:1px solid rgba(139,92,246,.45);
+}
+.process-banner i{font-size:26px;color:#34d399;flex-shrink:0}
+.process-banner p{font-size:15.5px;color:#d6d9f0}
+.process-banner b{color:#fff}
+
+/* ============ FAQ ============ */
+.faq{background:var(--bg-2)}
+.faq-list{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.faq-item{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;
+  transition:border-color .3s ease;
+}
+.faq-item.active{border-color:rgba(139,92,246,.6)}
+.faq-q{
+  width:100%;background:none;border:none;cursor:pointer;color:var(--text);
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:20px 24px;font-family:'Poppins';font-size:16px;font-weight:500;text-align:left;
+}
+.faq-q .faq-ic{
+  width:32px;height:32px;border-radius:9px;flex-shrink:0;
+  display:grid;place-items:center;background:var(--grad-soft);border:1px solid var(--border);
+  color:#a78bfa;font-size:14px;transition:transform .3s ease,background .3s ease,color .3s ease;
+}
+.faq-item.active .faq-ic{transform:rotate(45deg);background:var(--grad);color:#fff;border-color:transparent}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a-inner{padding:0 24px 22px;color:var(--muted);font-size:15px}
+
+/* ============ CONTACT ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.contact-info h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px}
+.contact-info h3 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.contact-info > p{color:var(--muted);margin-bottom:26px}
+.contact-channels{display:flex;flex-direction:column;gap:13px;margin-bottom:30px}
+.channel{
+  display:flex;align-items:center;gap:16px;padding:15px 18px;border-radius:14px;
+  background:var(--card);border:1px solid var(--border);transition:all .3s ease;
+}
+.channel:hover{transform:translateX(6px);border-color:rgba(139,92,246,.55);background:var(--card-2)}
+.channel .ch-ic{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:19px;
+  background:var(--grad-soft);color:#a78bfa;flex-shrink:0;
+}
+.channel b{font-size:15px;display:block}
+.channel small{color:var(--muted);font-size:13px}
+.channel .fa-arrow-up-right-from-square{margin-left:auto;color:var(--muted);font-size:13px}
+.contact-form{
+  background:var(--card);border:1px solid var(--border);border-radius:22px;padding:34px;
+  box-shadow:var(--shadow);
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:14px;font-weight:500;margin-bottom:8px;color:#d6d9f0}
+.form-group label i{color:#a78bfa;margin-right:7px;font-size:13px}
+.form-control{
+  width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--border);
+  background:var(--bg-3);color:var(--text);font-size:15px;font-family:'Inter',sans-serif;
+  transition:border-color .25s ease,box-shadow .25s ease;outline:none;
+}
+.form-control::placeholder{color:#6d7290}
+.form-control:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(109,93,252,.18)}
+textarea.form-control{resize:vertical;min-height:120px}
+.form-note{font-size:12.5px;color:#6d7290;margin-top:14px;text-align:center}
+
+/* ============ THANK YOU MODAL ============ */
+.thankyou{
+  position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;
+  background:rgba(11,16,32,.88);backdrop-filter:blur(8px);
+  opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s ease;
+}
+.thankyou.show{opacity:1;visibility:visible}
+.thankyou-card{
+  background:var(--card);border:1px solid rgba(139,92,246,.5);border-radius:24px;
+  padding:48px 40px;text-align:center;max-width:440px;width:100%;
+  transform:translateY(24px) scale(.97);transition:transform .4s ease;
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.7);
+}
+.thankyou.show .thankyou-card{transform:none}
+.thankyou-check{
+  width:84px;height:84px;border-radius:50%;margin:0 auto 22px;
+  background:var(--grad);display:grid;place-items:center;
+  animation:pop .5s cubic-bezier(.175,.885,.32,1.275) both;
+}
+.thankyou-check i{font-size:36px;color:#fff}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.thankyou-card h3{font-size:26px;margin-bottom:10px}
+.thankyou-card p{color:var(--muted);font-size:15.5px;margin-bottom:26px}
+
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--border);padding:34px 0;background:var(--bg)}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.footer-inner p{color:var(--muted);font-size:14px}
+.footer-links{display:flex;gap:20px}
+.footer-links a{color:var(--muted);font-size:14px;transition:color .25s ease}
+.footer-links a:hover{color:#fff}
+.footer-tagline{text-align:center;font-size:12px;color:#6d7290;margin-top:16px;letter-spacing:.4px}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1300px){
+  .nav-links{gap:22px}
+  .nav-links a{font-size:14.5px}
+  .nav-cta{padding:11px 16px;font-size:13.5px}
+}
+@media(max-width:1200px){
+  .nav{height:auto;min-height:var(--nav-h)}
+  .nav-inner{flex-wrap:wrap;padding-top:14px}
+  .nav-links{
+    order:3;width:100%;display:flex;flex-direction:row;align-items:center;gap:10px;
+    margin-top:12px;margin-bottom:4px;
+    overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    padding:0 0 4px;background:none;border:none;box-shadow:none;
+    transform:none;opacity:1;visibility:visible;
+    position:static;max-height:none;z-index:auto;
+  }
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{
+    flex:0 0 auto;white-space:nowrap;
+    padding:8px 16px;font-size:14px;border-radius:999px;
+    background:var(--card);border:1px solid var(--border);
+    color:var(--muted);transition:color .25s ease,background .25s ease,border-color .25s ease;
+  }
+  .nav-links a:hover,.nav-links a.active{background:var(--grad);color:#fff;border-color:transparent}
+  .nav-links a::after{display:none}
+  .nav-cta{display:none}
+  .burger{display:none}
+  html{scroll-padding-top:calc(var(--nav-h) + 56px)}
+  .hero{padding-top:calc(var(--nav-h) + 74px)}
+}
+@media(max-width:1024px){
+  .services-grid,.pricing-grid,.process-grid{grid-template-columns:repeat(2,1fr)}
+  .price-card.featured{transform:none}
+  .price-card.featured:hover{transform:translateY(-8px)}
+}
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;text-align:center;gap:44px}
+  .hero-visual{order:-1}
+  .hero p.lead{margin:0 auto 34px}
+  .hero-actions{justify-content:center}
+  .hero-socials{justify-content:center}
+  .hero-photo{max-width:250px;max-height:360px}
+  .hero-glow{width:300px;height:300px}
+  .hero-photo-badge{left:6px;bottom:10px}
+}
+@media(max-width:860px){
+  section{padding:72px 0}
+  .hero-actions,.hero-socials{justify-content:center}
+  .contact-grid{grid-template-columns:1fr;gap:44px}
+}
+@media(max-width:768px){
+  .scroll-hint{display:none}
+}
+@media(max-width:640px){
+  .services-grid,.pricing-grid,.process-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+  .hero-actions .btn{width:100%;justify-content:center}
+  .footer-inner{justify-content:center;text-align:center}
+  .process-banner{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="nav" id="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="logo">
+      <div class="logo-badge"><i class="fa-solid fa-bullseye"></i></div>
+      <span><b>Eldor</b> Digital</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">Bosh sahifa</a></li>
+      <li><a href="#stats">Natijalar</a></li>
+      <li><a href="#services">Xizmatlar</a></li>
+      <li><a href="#process">Qanday ishlaymiz</a></li>
+      <li><a href="#pricing">Tariflar</a></li>
+      <li><a href="#guarantee">Kafolat</a></li>
+      <li><a href="#faq">Savollar</a></li>
+      <li><a href="#contact">Aloqa</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Konsultatsiya</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="home">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <div class="hero-tag"><span class="dot"></span> 7 kun ichida sifatli leadlar oqimi</div>
+      <h1>7 kunda <span class="grad">sifatli leadlar</span> oqimini yo'lga qo'yamiz</h1>
+      <p class="lead">Meta Ads (Instagram/Facebook) orqali biznesingiz uchun sifatli leadlar oqimini joriy qilamiz — o'rtacha <b>50% dan ortiq leadlar</b> haqiqiy va sifatli bo'ladi. Sotuv bo'limingiz tinimsiz ishlaydigan yangi mijozlar oqimi bilan ta'minlanadi.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Bepul konsultatsiya olish</a>
+        <a href="#services" class="btn btn-ghost"><i class="fa-solid fa-list-check"></i> Xizmatlarni ko'rish</a>
+      </div>
+      <div class="hero-socials">
+        <a href="https://t.me/dgtlads" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+        <a href="https://wa.me/998777060617" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="tel:+998777060517" aria-label="Telefon"><i class="fa-solid fa-phone"></i></a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-photo-wrap">
+        <div class="hero-glow"></div>
+        <img src="photo_2026-08-12_21-34-50-Photoroom.png" alt="Eldorbek Usarov — Meta Ads mutaxassisi" class="hero-photo">
+        <div class="hero-photo-badge"><i class="fa-solid fa-shield-halved"></i><span><b>100%</b> pul qaytarish kafolati</span></div>
+      </div>
+    </div>
+  </div>
+  <a href="#stats" class="scroll-hint">
+    <div class="mouse"></div>
+    Pastga
+  </a>
+</header>
+
+<!-- ============ STATS ============ -->
+<section class="stats-strip" id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card reveal d1">
+        <div class="num"><span class="counter" data-target="1.5" data-dec="1">0</span><sup>+</sup></div>
+        <div class="label">Yillik Meta Ads tajriba</div>
+      </div>
+      <div class="stat-card reveal d2">
+        <div class="num"><span class="counter" data-target="120">0</span><sup>+</sup></div>
+        <div class="label">Ishlangan loyihalar</div>
+      </div>
+      <div class="stat-card reveal d3">
+        <div class="num"><span class="counter" data-target="80">0</span><sup>+</sup></div>
+        <div class="label">Doimiy mijozlar</div>
+      </div>
+      <div class="stat-card reveal d4">
+        <div class="num"><span class="counter" data-target="350">0</span><sup>K$</sup></div>
+        <div class="label">Boshqarilgan reklama byudjeti</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="bg-glow g2"></div>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Xizmatlar</span>
+      <h2>To'liq <span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Meta Ads</span> xizmati</h2>
+      <p>Meta Ads (Instagram/Facebook) bo'yicha to'liq xizmat — strategiyadan tortib analitika va hisobotgacha.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa-brands fa-facebook"></i></div>
+        <h3>Targeting reklama</h3>
+        <p>Meta Ads (Instagram/Facebook) bo'yicha konversiyaga yo'naltirilgan reklama kampaniyalarini sozlash, targeting va ishga tushirish.</p>
+      </div>
+      <div class="service-card reveal d1">
+        <div class="service-icon"><i class="fa-solid fa-video"></i></div>
+        <h3>Kreativ suratga olish</h3>
+        <p>Mahsulotingiz uchun sotuvchi video va foto kreativlar syomkasini tashkil qilish — ssenariydan tortib montajgacha.</p>
+      </div>
+      <div class="service-card reveal d2">
+        <div class="service-icon"><i class="fa-solid fa-palette"></i></div>
+        <h3>Dizayn xizmatlari</h3>
+        <p>Banner, post va reklama kreativlarining professional dizayni — e'tiborni tortuvchi, sotuvga undovchi ko'rinish.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <h3>Analitika va qo'shimchalar</h3>
+        <p>Pixel o'rnatish, konversiyalarni sozlash, kampaniya tahlili, byudjetni optimallashtirish va aniq hisobotlar.</p>
+      </div>
+      <div class="service-card reveal d1">
+        <div class="service-icon"><i class="fa-solid fa-users"></i></div>
+        <h3>Auditoriya tahlili va segmentatsiya</h3>
+        <p>Ideal mijoz portretini yaratish, qiziqishlar, hudud va xulq-atvor bo'yicha aniq segmentlash — faqat kerakli odamlarga chiqish.</p>
+      </div>
+      <div class="service-card reveal d2">
+        <div class="service-icon"><i class="fa-solid fa-flask-vial"></i></div>
+        <h3>A/B testlash va optimallashtirish</h3>
+        <p>Kreativ, auditoriya va byudjetni doimiy testlab, eng samarali kombinatsiyani topish va kuchaytirish.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="process" id="process">
+  <div class="bg-glow g1"></div>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Formula</span>
+      <h2>Bizning <span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">performance marketing</span> formulamiz</h2>
+      <p>Natija tasodif emas — bu aniq ketma-ketlikdagi ishning mahsuli. Har bir loyiha shu bosqichlardan o'tadi.</p>
+    </div>
+    <div class="process-grid">
+      <div class="step-card reveal">
+        <div class="step-num">01</div>
+        <div class="step-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+        <h3>Bozor tahlili</h3>
+        <p>Biznesingiz, raqobatchilar, maqsadli auditoriya va bozordagi o'rnini chuqur o'rganamiz.</p>
+      </div>
+      <div class="step-card reveal d1">
+        <div class="step-num">02</div>
+        <div class="step-icon"><i class="fa-solid fa-bullseye"></i></div>
+        <h3>Aniq strategiya</h3>
+        <p>Maqsad, KPI, byudjet taqsimoti va kampaniya rejasini aniq belgilab olamiz.</p>
+      </div>
+      <div class="step-card reveal d2">
+        <div class="step-num">03</div>
+        <div class="step-icon"><i class="fa-solid fa-video"></i></div>
+        <h3>Sifatli kreativlar</h3>
+        <p>Syomka va dizayn orqali e'tiborni tortuvchi, sotuvga yo'naltirilgan kreativlar tayyorlaymiz.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">04</div>
+        <div class="step-icon"><i class="fa-solid fa-rocket"></i></div>
+        <h3>Kampaniyani ishga tushirish</h3>
+        <p>Targeting, Pixel va konversiyalar to'g'ri sozlanib, kampaniya yo'lga qo'yiladi — 7 kun ichida leadlar oqimi joriy etiladi.</p>
+      </div>
+      <div class="step-card reveal d1">
+        <div class="step-num">05</div>
+        <div class="step-icon"><i class="fa-solid fa-eye"></i></div>
+        <h3>Doimiy nazorat</h3>
+        <p>Kampaniyalarni kundalik kuzatamiz, testlab, byudjetni optimallashtiramiz — sarflangan har so'm hisobda.</p>
+      </div>
+      <div class="step-card reveal d2">
+        <div class="step-num">06</div>
+        <div class="step-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Sifatli leadlar va kafolat</h3>
+        <p>Natija sifatli va o'lchanadigan bo'ladi. 7 kun ichida natija ko'rmasangiz — pulingizni 100% qaytaramiz.</p>
+      </div>
+    </div>
+    <div class="process-banner reveal">
+      <i class="fa-solid fa-circle-check"></i>
+      <p><b>Natijamiz aniq:</b> 7 kun ichida biznesingiz uchun leadlar oqimini yo'lga qo'yamiz va 50% dan ortiq leadlar sifatli bo'ladi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Tariflar</span>
+      <h2>Narxlar <span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">paketlari</span></h2>
+      <p>Meta Ads xizmatlarimiz uchun 3 ta paket — byudjetingizga mosini tanlang. Barcha paketlar 7 kunlik 100% pul qaytarish kafolati bilan.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="price-name">Boshlang'ich</div>
+        <div class="price-desc">Yangi biznes yoki birinchi Meta Ads tajribasi uchun</div>
+        <div class="price-amount">
+          <span class="val">$300</span>
+          <span class="per">/ oy</span>
+        </div>
+        <ul class="price-features">
+          <li><i class="fa-solid fa-check"></i> Kampaniyalarni sozlash va ishga tushirish</li>
+          <li><i class="fa-solid fa-check"></i> Auditoriya tahlili va segmentatsiya</li>
+          <li><i class="fa-solid fa-check"></i> 2 ta kreativ brefi</li>
+          <li><i class="fa-solid fa-check"></i> Pixel o'rnatish</li>
+          <li><i class="fa-solid fa-check"></i> Haftalik hisobot</li>
+          <li><i class="fa-solid fa-check"></i> 7 kunlik 100% kafolat</li>
+          <li class="disabled"><i class="fa-solid fa-xmark"></i> Video kreativ ishlab chiqarish</li>
+          <li class="disabled"><i class="fa-solid fa-xmark"></i> Dizayn xizmatlari</li>
+          <li class="disabled"><i class="fa-solid fa-xmark"></i> Kundalik nazorat</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost btn-block">Buyurtma berish</a>
+      </div>
+
+      <div class="price-card featured reveal d1">
+        <div class="price-badge"><i class="fa-solid fa-star"></i> TAVSIYA ETILADI</div>
+        <div class="price-name">Standart</div>
+        <div class="price-desc">Barqaror sifatli leadlar va faol o'sish uchun eng yaxshi tanlov</div>
+        <div class="price-amount">
+          <span class="val">$500</span>
+          <span class="per">/ oy</span>
+        </div>
+        <ul class="price-features">
+          <li><i class="fa-solid fa-check"></i> Kampaniyalarni sozlash va ishga tushirish</li>
+          <li><i class="fa-solid fa-check"></i> <b>5 ta video kreativ</b> ishlab chiqarish</li>
+          <li><i class="fa-solid fa-check"></i> Chuqur bozor va auditoriya tahlili</li>
+          <li><i class="fa-solid fa-check"></i> Dizayn: banner va post kreativlar</li>
+          <li><i class="fa-solid fa-check"></i> Pixel + CAPI sozlash</li>
+          <li><i class="fa-solid fa-check"></i> A/B testlash</li>
+          <li><i class="fa-solid fa-check"></i> Kundalik nazorat va optimallashtirish</li>
+          <li><i class="fa-solid fa-check"></i> Haftalik hisobot + 7 kunlik 100% kafolat</li>
+          <li class="disabled"><i class="fa-solid fa-xmark"></i> 24/7 qo'llab-quvvatlash</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary btn-block">Buyurtma berish</a>
+      </div>
+
+      <div class="price-card reveal d2">
+        <div class="price-name">Premium</div>
+        <div class="price-desc">Katta byudjet va to'liq boshqaruv kerak bo'lganlar uchun</div>
+        <div class="price-amount">
+          <span class="val">$700</span>
+          <span class="per">/ oy</span>
+        </div>
+        <ul class="price-features">
+          <li><i class="fa-solid fa-check"></i> Kampaniyalarni to'liq boshqaruv</li>
+          <li><i class="fa-solid fa-check"></i> <b>8 tagacha kreativ</b> ishlab chiqarish</li>
+          <li><i class="fa-solid fa-check"></i> To'liq bozor tahlili va strategiya</li>
+          <li><i class="fa-solid fa-check"></i> Dizayn: to'liq kreativ paket</li>
+          <li><i class="fa-solid fa-check"></i> Pixel + CAPI + API integratsiyalar</li>
+          <li><i class="fa-solid fa-check"></i> A/B testlash va funnel optimallashtirish</li>
+          <li><i class="fa-solid fa-check"></i> Kundalik nazorat + doimiy hisobot</li>
+          <li><i class="fa-solid fa-check"></i> 7 kunlik 100% kafolat</li>
+          <li><i class="fa-solid fa-check"></i> 24/7 qo'llab-quvvatlash</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost btn-block">Buyurtma berish</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUARANTEE ============ -->
+<section class="guarantee" id="guarantee">
+  <div class="container">
+    <div class="guarantee-card reveal">
+      <div class="guarantee-badge"><i class="fa-solid fa-shield-halved"></i></div>
+      <h2>7 kun ichida natija ko'rmasangiz — <span class="grad">pulingizni 100% qaytaramiz</span></h2>
+      <p>Bu shunchaki va'da emas — bu shartnoma orqali rasmiylashtiriladigan majburiyat. Agar 7 kun ichida biznesingiz uchun leadlar oqimi yo'lga qo'yilmasa yoki natija bo'lmasa, to'langan xizmat haqini to'liq qaytarib beramiz.</p>
+      <div class="guarantee-points">
+        <div class="guarantee-point"><i class="fa-solid fa-bullseye"></i> Aniq o'lchanadigan natija</div>
+        <div class="guarantee-point"><i class="fa-solid fa-file-signature"></i> Rasmiy shartnoma</div>
+        <div class="guarantee-point"><i class="fa-solid fa-rotate-left"></i> 100% pul qaytarish</div>
+      </div>
+      <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Kafolat bilan boshlash</a>
+      <p class="guarantee-note">Shartlar shartnomada batafsil ko'rsatilgan. Xavfsizlikni siz nazorat qilasiz.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">FAQ</span>
+      <h2>Tez-tez so'raladigan <span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">savollar</span></h2>
+      <p>Ko'p beriladigan savollarga qisqa va aniq javoblar.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q">Reklamadan qachon birinchi natijani ko'raman?
+          <span class="faq-ic"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Odatda Meta Ads uchun 3–7 kun ichida birinchi konversiyalar paydo bo'ladi. To'liq stabil natija (barqaror CPA) uchun 2–4 hafta kerak bo'ladi, chunki algoritm dastlab "o'rganish" davridan o'tadi.</div></div>
+      </div>
+      <div class="faq-item reveal d1">
+        <button class="faq-q">Qanday asosiy byudjet bilan ish boshlasam bo'ladi?
+          <span class="faq-ic"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Eng kam samarali boshlang'ich byudjet kuniga 100–150 ming so'm atrofida. Bu miqdor auditoriyani to'g'ri "o'rganish" va testlash uchun yetarli ma'lumot beradi. Haqiqiy natijani 3–5 million so'mlik oylik byudjet bilan ko'rish mumkin.</div></div>
+      </div>
+      <div class="faq-item reveal d2">
+        <button class="faq-q">Kreativ suratga olish va dizayn xizmatlari bormi?
+          <span class="faq-ic"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Ha. Xizmatlarimizga kreativ suratga olish (video va foto syomka, ssenariy, montaj) hamda dizayn xizmatlari (banner, post kreativlar) kiradi. Natijaga ta'sir qiladigan sifatli kreativlar — bu reklama muvaffaqiyatining yarmi.</div></div>
+      </div>
+      <div class="faq-item reveal d3">
+        <button class="faq-q">Shartnoma va hisobot qanday olib boriladi?
+          <span class="faq-ic"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Rasmiy shartnoma tuzamiz. Hisobotlarni haftalik yuboraman: sarflangan byudjet, ko'rsatuvlar, kliklar, konversiyalar, CPA, ROI/ROAS — barchasi tushunarli jadval va grafiklarda.</div></div>
+      </div>
+      <div class="faq-item reveal d4">
+        <button class="faq-q">7 kunlik kafolat qanday ishlaydi?
+          <span class="faq-ic"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Ishni boshlashdan oldin rasmiy shartnoma tuzamiz, unda kafolat shartlari aniq yoziladi. Agar 7 kun ichida reklamangiz birorta ham konversiya keltirmasa, to'langan xizmat haqi to'liq qaytarib beriladi. Bu men o'z ishimga ishonishimning isboti — xavfni o'z zimamga olaman.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Leadlarning sifatini qanday ta'minlaysizlar?
+          <span class="faq-ic"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Har bir loyihada aniq auditoriya tahlili, sifatli kreativ va to'g'ri targeting orqali ishlaymiz. Natijada biznesingizga keladigan leadlarning 50% dan ortig'i haqiqiy va sifatli bo'ladi — ya'ni ular sotuv bo'limingiz bilan muloqotga tayyor bo'ladi.</div></div>
+      </div>
+      <div class="faq-item reveal d1">
+        <button class="faq-q">Forma orqali yuborgan ma'lumotim qayerga tushadi?
+          <span class="faq-ic"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Formani to'ldirganingizda ma'lumotlaringiz (ism, telefon, xabar) to'g'ridan-to'g'ri bizning Telegram'ga (@dgtlads) yuboriladi. Hech qanday oraliq tizim yo'q — xabaringiz shaxsan bizga keladi va 24 soat ichida javob beramiz.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="bg-glow g1"></div>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Aloqa</span>
+      <h2>Keling, <span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">loyihangizni</span> muhokama qilamiz</h2>
+      <p>Formani to'ldiring yoki menga istalgan kanal orqali yozing — 24 soat ichida javob beramiz.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Bizga <span class="grad">to'g'ridan-to'g'ri</span> yozing</h3>
+        <p>Savollaringiz bo'lsa, bemalol murojaat qiling. Bepul konsultatsiya davomida biznesingizni tahlil qilib, Meta Ads bo'yicha eng samarali strategiyani taklif qilamiz.</p>
+        <div class="contact-channels">
+          <a href="https://t.me/dgtlads" class="channel" target="_blank" rel="noopener">
+            <div class="ch-ic"><i class="fa-brands fa-telegram"></i></div>
+            <div><b>Telegram</b><small>@dgtlads</small></div>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+          <a href="https://wa.me/998777060617" class="channel" target="_blank" rel="noopener">
+            <div class="ch-ic"><i class="fa-brands fa-whatsapp"></i></div>
+            <div><b>WhatsApp</b><small>+998 77 706 06 17</small></div>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+          <a href="tel:+998777060517" class="channel">
+            <div class="ch-ic"><i class="fa-solid fa-phone"></i></div>
+            <div><b>Telefon</b><small>+998 77 706 05 17</small></div>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+        <div class="channel" style="cursor:default">
+          <div class="ch-ic"><i class="fa-solid fa-location-dot"></i></div>
+          <div><b>Toshkent shahri</b><small>Uzbekiston, Toshkent</small></div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal d1" id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name"><i class="fa-solid fa-user"></i> Ismingiz</label>
+            <input type="text" id="name" class="form-control" placeholder="Masalan: Eldor" required>
+          </div>
+          <div class="form-group">
+            <label for="phone"><i class="fa-solid fa-phone"></i> Telefon</label>
+            <input type="text" id="phone" class="form-control" placeholder="+998 __ ___-__-__" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="topic"><i class="fa-solid fa-briefcase"></i> Sizni nima qiziqtiradi?</label>
+          <select id="topic" class="form-control">
+            <option>Meta Ads kampaniya sozlash</option>
+            <option>Kreativ suratga olish</option>
+            <option>Dizayn xizmatlari</option>
+            <option>Analitika va optimallashtirish</option>
+            <option>To'liq paket (Standart/Premium)</option>
+            <option>Boshqa savol</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message"><i class="fa-solid fa-envelope"></i> Xabaringiz</label>
+          <textarea id="message" class="form-control" placeholder="Loyihangiz haqida qisqacha ma'lumot..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-paper-plane"></i> Xabarni yuborish</button>
+        <p class="form-note">Xabaringiz to'g'ridan-to'g'ri bizning Telegram'ga (@dgtlads) yuboriladi.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THANK YOU MODAL ============ -->
+<div class="thankyou" id="thankYou">
+  <div class="thankyou-card">
+    <div class="thankyou-check"><i class="fa-solid fa-check"></i></div>
+    <h3>Rahmat!</h3>
+    <p>Arizangiz muvaffaqiyatli qabul qilindi. Siz bilan tez orada Telegram orqali bog'lanamiz.</p>
+    <button class="btn btn-primary" id="thankYouClose"><i class="fa-solid fa-house"></i> Bosh sahifaga qaytish</button>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container footer-inner">
+    <p>© <span id="year"></span> Eldorbek Usarov — Meta Ads mutaxassisi. Barcha huquqlar himoyalangan.</p>
+    <div class="footer-links">
+      <a href="#home">Bosh sahifa</a>
+      <a href="#services">Xizmatlar</a>
+      <a href="#pricing">Tariflar</a>
+      <a href="#contact">Aloqa</a>
+    </div>
+  </div>
+  <p class="footer-tagline">Sotuv bo'limingizni tinimsiz ishlashga majbur qilamiz.</p>
+</footer>
+
+<script>
+/* ============ NAVBAR: scroll effekt + active link ============ */
+const navbar = document.getElementById('navbar');
+const links = document.querySelectorAll('.nav-links a');
+const sections = document.querySelectorAll('section[id], header[id]');
+
+function onScrollNav(){
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+  let current = 'home';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 140) current = s.id;
+  });
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+}
+window.addEventListener('scroll', onScrollNav);
+onScrollNav();
+
+/* ============ COUNTER ANIMATION ============ */
+const counters = document.querySelectorAll('.counter');
+function animateCounter(el){
+  const target = +el.dataset.target;
+  const decimals = el.dataset.dec ? +el.dataset.dec : 0;
+  const duration = 1800;
+  const start = performance.now();
+  function tick(now){
+    const p = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = (eased * target).toFixed(decimals);
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ============ SCROLL REVEAL ============ */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      if (e.target.classList.contains('stat-card')){
+        e.target.querySelectorAll('.counter').forEach(animateCounter);
+      }
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ============ FAQ ACCORDION ============ */
+document.querySelectorAll('.faq-item').forEach(item => {
+  const q = item.querySelector('.faq-q');
+  const a = item.querySelector('.faq-a');
+  q.addEventListener('click', () => {
+    const isOpen = item.classList.contains('active');
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('active');
+      i.querySelector('.faq-a').style.maxHeight = null;
+    });
+    if (!isOpen){
+      item.classList.add('active');
+      a.style.maxHeight = a.scrollHeight + 'px';
+    }
+  });
+});
+
+/* ============ FORM SUBMIT (Telegram'ga yuborish) ============ */
+const TG_BOT_TOKEN = '8624387787:AAHve_p798pQk59nb-CMCWRbWbfu8ck5hsY';
+const TG_CHAT_ID = '5830779405';
+const TG_API = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`;
+
+const form = document.getElementById('contactForm');
+const thankYou = document.getElementById('thankYou');
+const thankYouClose = document.getElementById('thankYouClose');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const topic = document.getElementById('topic').value;
+  const message = document.getElementById('message').value.trim();
+  if (!name || !phone || !message){
+    alert('Iltimos, barcha maydonlarni to\'ldiring.');
+    return;
+  }
+  const text = `Yangi ariza (sayt)\n\nIsm: ${name}\nTelefon: ${phone}\nMavzu: ${topic}\nXabar: ${message}`;
+  const params = new URLSearchParams({ chat_id: TG_CHAT_ID, text });
+  fetch(TG_API, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: params.toString()
+  }).catch(() => {});
+  form.reset();
+  thankYou.classList.add('show');
+});
+thankYouClose.addEventListener('click', () => thankYou.classList.remove('show'));
+thankYou.addEventListener('click', e => {
+  if (e.target === thankYou) thankYou.classList.remove('show');
+});
+
+/* ============ FOOTER YEAR ============ */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
